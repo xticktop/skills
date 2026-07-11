@@ -377,55 +377,7 @@ http://api.xtick.top/doc/topflowholder?code=000001&startDate=2026-05-16&endDate=
 盯盘数据接口
 
 
-### 1. 龙虎榜-历史数据
-
-**描述**: 龙虎榜详情历史数据，盘后更新数据。
-
-**标签**: 其它数据
-
-**权限要求**: 白银版、黄金版、至尊版
-
-**接口地址**: `http://api.xtick.top/doc/order/longhubang`
-
-**请求示例**:
-```
-http://api.xtick.top/doc/order/longhubang?tradeDate=2026-05-16&token=123456789
-```
-
-**输入参数**:
-
-| 参数名 | 类型 | 必填 | 取值范围 | 说明 |
-|--------|------|------|----------|------|
-| tradeDate | String | 否 | - | 交易日期 |
-| token | String | 是 | - | 登录网站获取token |
-
-**输出参数**:
-
-| 参数名 | 类型 | 说明 |
-|--------|------|------|
-| code | String | 股票代码 |
-| time | long | 交易时间 |
-| explanation | String | 上榜原因 |
-| name | String | 名称 |
-| close | float | 收盘价 |
-| zdf | float | 涨跌幅 |
-| netamt | float | 龙虎榜净买额（元） |
-| buyamt | float | 龙虎榜买入额（元） |
-| sellamt | float | 龙虎榜卖出额（元） |
-| dealamt | float | 龙虎榜成交额（元） |
-| marketamt | float | 市场总成交额（元） |
-| netratio | float | 净买额占总成交比 |
-| amtratio | float | 成交额占总成交比 |
-| hsl | float | 换手率 |
-| freecap | float | 流通市值（元） |
-
-**返回示例**:
-```json
-[{"code":"000533","time":1774454400000,"explanation":"日跌幅偏离值达到7%的前5只证券","name":"顺钠股份","close":15.53,"zdf":-9.971,"netamt":-1.17109E8,"buyamt":2.05136E8,"sellamt":3.22244992E8,"dealamt":5.27380992E8,"marketamt":2.2175401E9,"netratio":-5.281,"amtratio":23.7822,"hsl":20.2806,"freecap":1.06365E10}]
-```
-
-
-### 2. 日K线-实时数据
+### 1. 日K线-实时数据
 
 **描述**: 获取盘中实时日K线数据。支持批量参数，支持ALL参数。
 
@@ -469,7 +421,7 @@ http://api.xtick.top/doc/order/day?type=1&code=000001,000002&token=123456789
 ```
 
 
-### 3. 分钟K线-实时数据
+### 2. 分钟K线-实时数据
 
 **描述**: 获取盘中分钟K线实时数据。支持批量参数，支持ALL参数。
 
@@ -513,19 +465,19 @@ http://api.xtick.top/doc/order/minute?type=1&code=000001,000002&token=123456789
 ```
 
 
-### 4. 买卖五档-实时数据
+### 3. 深度行情-实时数据
 
-**描述**: 获取盘中买卖五档盘口实时数据，Tick实时数据。支持批量参数，支持ALL参数。
+**描述**: 获取盘中深度行情实时数据。
 
-**标签**: Tick数据
+**标签**: 深度数据
 
 **权限要求**: 白银版、黄金版、至尊版
 
-**接口地址**: `http://api.xtick.top/doc/order/five`
+**接口地址**: `http://api.xtick.top/doc/order/deep`
 
 **请求示例**:
 ```
-http://api.xtick.top/doc/order/five?type=1&code=000001,000002&token=123456789
+http://api.xtick.top/doc/order/deep?type=1&code=000001,000002&token=123456789
 ```
 
 **输入参数**:
@@ -533,7 +485,7 @@ http://api.xtick.top/doc/order/five?type=1&code=000001,000002&token=123456789
 | 参数名 | 类型 | 必填 | 取值范围 | 说明 |
 |--------|------|------|----------|------|
 | type | int | 否 | 1-沪深京A股，2-沪深指数，3-港股，4-ETF基金，5-沪深可转债 | 标的类型 |
-| code | String | 否 | - | 股票代码。code取值为000001，则表示获取单个股票数据；code取值为000001,000002，则表示批量获取获取，股票数量最大为50个；code取值为all，则表示全推全市场数据。 |
+| code | String | 否 | - | 股票代码。code取值为000001，则表示获取单个股票数据；code取值为000001,000002，则表示批量获取获取，股票数量最大为50个。注意：不支持all参数获取。 |
 | token | String | 是 | - | 登录网站获取token |
 
 **输出参数**:
@@ -578,11 +530,11 @@ http://api.xtick.top/doc/order/five?type=1&code=000001,000002&token=123456789
 ```
 
 
-### 5. 买卖五档-历史数据
+### 4. 深度行情-历史数据
 
-**描述**: 获取盘中买卖五档历史数据，盘后更新数据。
+**描述**: 获取盘中深度行情历史数据，盘后更新数据。该接口为历史数据接口，盘中交易时间段（上午9:00-11:30，下午13:00-15:00）不能调用接口下载历史数据，其它时间段无限制。建议中午11:30-13:00时间段下载。
 
-**标签**: Tick数据
+**标签**: 深度数据
 
 **权限要求**: 白银版、黄金版、至尊版
 
@@ -644,7 +596,7 @@ http://api.xtick.top/doc/order/history?type=1&code=000001&tradeDate=2026-05-16&t
 ```
 
 
-### 6. 成交统计-实时接口
+### 5. 成交统计-实时接口
 
 **描述**: 按交易日，获取全市场成交额统计，包括科创板、创业板、北证、沪深两市等成交额统计。
 注意：如果需要获取盘中实时行情数据，tradeDate参数填写当天交易日日期即可。
@@ -686,6 +638,51 @@ http://api.xtick.top/doc/order/amount?tradeDate=2026-05-16&token=123456789
 **返回示例**:
 ```json
 {'time':1773716576000,'szcje':709438865408,'shcje':531375423488,'bjcje':8807928832,'hscje':1240814288896,'hsjcje':1249622217728,'cybcje':319980535808,'kcbcje':113974116352,'up':2153,'down':3148,'fair':189}
+```
+
+
+### 6. 日K线复权-更新接口
+
+**描述**: 盘后获取当天全市场股票日线数据，包括前复权、不复权、后复权三种方式。仅支持进一周内的增量数据调用，主要是方便更新日K线。
+
+**标签**: 行情数据
+
+**权限要求**: 白银版、黄金版、至尊版
+
+**接口地址**: `http://api.xtick.top/doc/order/fqkline`
+
+**请求示例**:
+```
+http://api.xtick.top/doc/order/fqkline?type=1&fq=1&tradeDate=2026-07-11&token=123456789
+```
+
+**输入参数**:
+
+| 参数名 | 类型 | 必填 | 取值范围 | 说明 |
+|--------|------|------|----------|------|
+| type | int | 否 | 1-沪深京A股，2-沪深指数，3-港股，4-ETF基金，5-沪深可转债 | 标的类型 |
+| fq | String | 否 | 1-不复权，2-前复权，3-后复权 | 复权类型 |
+| tradeDate | String | 否 | - | 交易日期 |
+| token | String | 是 | - | 登录网站获取token |
+
+**输出参数**:
+
+| 参数名 | 类型 | 说明 |
+|--------|------|------|
+| type | int | 标的类型 |
+| code | String | 股票代码 |
+| time | long | 交易日期 |
+| open | float | 开盘价 |
+| close | float | 收盘价 |
+| high | float | 最高价 |
+| low | float | 最低价 |
+| volume | float | 成交量（手） |
+| amount | float | 成交额（元） |
+| preClose | float | 昨日收盘价 |
+
+**返回示例**:
+```json
+[{"type":20,"code":"159915","time":1773072000000,"open":3.267,"close":3.296,"high":3.298,"low":3.252,"volume":1.2409336E7,"amount":4.06937318E9,"preClose":3.201}]
 ```
 
 
@@ -1028,11 +1025,11 @@ http://api.xtick.top/doc/core/price?type=1&code=000001&fq=1&startDate=2026-05-16
 ```
 
 
-### 7. 分笔数据
+### 7. 分笔数据-历史数据
 
-**描述**: 股票分时成交数据接口，盘后更新。
+**描述**: 股票分时成交数据接口，盘后更新。该接口为历史数据接口，盘中交易时间段（上午9:00-11:30，下午13:00-15:00）不能调用接口下载历史数据，其它时间段无限制。建议中午11:30-13:00时间段下载。
 
-**标签**: Tick数据
+**标签**: 深度数据
 
 **权限要求**: 黄金版、至尊版
 
@@ -1224,18 +1221,17 @@ http://api.xtick.top/doc/hot/emotion?type=1&tradeDate=2026-05-16&token=123456789
 
 ### 3. 资金流向-实时接口
 
-**描述**: 获取沪深京股票交易日盘中资金流数据。盘中实时更新。
-如果需要获取盘中实时行情数据，startDate、endDate参数填写当天交易日日期即可。
+**描述**: 获取沪深京股票交易日盘中资金流数据，盘中实时更新。不同平台上的资金数据，都是存在有差异，这大多是由于资金的统计口径不一致导致的。该接口提供的资金数据和其他平台上的数据也存在差异，使用时请参考多个平台的数据源，做对比和交叉验证。
 
 **标签**: 热点数据
 
 **权限要求**: 至尊版
 
-**接口地址**: `http://api.xtick.top/doc/hot/money`
+**接口地址**: `http://api.xtick.top/doc/hot/timemoney`
 
 **请求示例**:
 ```
-http://api.xtick.top/doc/hot/money?type=1&code=000001&startDate=2026-05-16&endDate=2026-05-16&token=123456789
+http://api.xtick.top/doc/hot/timemoney?type=1&code=000001,000002&token=123456789
 ```
 
 **输入参数**:
@@ -1243,7 +1239,64 @@ http://api.xtick.top/doc/hot/money?type=1&code=000001&startDate=2026-05-16&endDa
 | 参数名 | 类型 | 必填 | 取值范围 | 说明 |
 |--------|------|------|----------|------|
 | type | int | 否 | 1-沪深京A股，4-ETF基金 | 标的类型 |
-| code | String | 否 | - | 股票代码。code取值为000001，则表示获取单个股票数据；code取值为all，且startDate和endDate必须是同一天，则表示获取某个交易日内的全市场股票数据。注意：不支持多个股票批量获取获取。 |
+| code | String | 否 | - | 股票代码。code取值为000001，则表示获取单个股票数据；code取值为000001,000002，则表示批量获取获取，股票数量最大为50个。注意：不支持all参数获取。 |
+| token | String | 是 | - | 登录网站获取token |
+
+**输出参数**:
+
+| 参数名 | 类型 | 说明 |
+|--------|------|------|
+| type | int | 标的类别 |
+| code | String | 股票代码 |
+| time | long | 交易时间 |
+| buyNumber | int | 主买单总单数 |
+| sellNumber | int | 主卖单总单数 |
+| transactionNumber | int | 成交笔数 |
+| buyMostAmount | float | 主买特大单成交额 |
+| buyBigAmount | float | 主买大单成交额 |
+| buyMediumAmount | float | 主买中单成交额 |
+| buySmallAmount | float | 主买小单成交额 |
+| sellMostAmount | float | 主卖特大单成交额 |
+| sellBigAmount | float | 主卖大单成交额 |
+| sellMediumAmount | float | 主卖中单成交额 |
+| sellSmallAmount | float | 主卖小单成交额 |
+| buyMostVolume | int | 主买特大单成交量 |
+| buyBigVolume | int | 主买大单成交量 |
+| buyMediumVolume | int | 主买中单成交量 |
+| buySmallVolume | int | 主买小单成交量 |
+| sellMostVolume | int | 主卖特大单成交量 |
+| sellBigVolume | int | 主卖大单成交量 |
+| sellMediumVolume | int | 主卖中单成交量 |
+| sellSmallVolume | int | 主卖小单成交量 |
+| updateTime | long | 更新操作时间戳 |
+
+**返回示例**:
+```json
+[{"type":1,"code":"000001","time":1773676800000,"buyNumber":2114,"sellNumber":2357,"transactionNumber":0,"buyMostAmount":3.87070016E8,"buyBigAmount":1.82859008E8,"buyMediumAmount":9.1263296E7,"buySmallAmount":1.12925E7,"sellMostAmount":2.09356E8,"sellBigAmount":1.91654E8,"sellMediumAmount":9.9635696E7,"sellSmallAmount":1.44357E7,"buyMostVolume":351138,"buyBigVolume":165628,"buyMediumVolume":82658,"buySmallVolume":10225,"sellMostVolume":189892,"sellBigVolume":173728,"sellMediumVolume":90304,"sellSmallVolume":13081,"updateTime":1773730800000}]
+```
+
+
+### 4. 资金流向-历史接口
+
+**描述**: 获取沪深京股票交易日盘中资金流数据，盘后更新。
+
+**标签**: 热点数据
+
+**权限要求**: 至尊版
+
+**接口地址**: `http://api.xtick.top/doc/hot/historymoney`
+
+**请求示例**:
+```
+http://api.xtick.top/doc/hot/historymoney?type=1&code=000001&startDate=2026-07-11&endDate=2026-07-11&token=123456789
+```
+
+**输入参数**:
+
+| 参数名 | 类型 | 必填 | 取值范围 | 说明 |
+|--------|------|------|----------|------|
+| type | int | 否 | 1-沪深京A股，4-ETF基金 | 标的类型 |
+| code | String | 否 | - | 股票代码。code取值为000001，则表示获取单个股票数据；code取值为all，且startDate和endDate必须是同一天，则表示获取某个交易日内的全市场股票数据。注意：不支持多个股票批量获取。 |
 | startDate | String | 否 | - | 开始日期 |
 | endDate | String | 否 | - | 结束日期 |
 | token | String | 是 | - | 登录网站获取token |
@@ -1282,7 +1335,7 @@ http://api.xtick.top/doc/hot/money?type=1&code=000001&startDate=2026-05-16&endDa
 ```
 
 
-### 4. 竞价数据-历史接口
+### 5. 竞价数据-历史接口
 
 **描述**: 竞价历史数据，该接口仅保留集合竞价期间的最后一条竞价数据和开盘数据。
 
@@ -1332,7 +1385,7 @@ http://api.xtick.top/doc/hot/bidhistory?type=1&code=000001&=1&startDate=2026-05-
 ```
 
 
-### 5. 竞价详情-实时接口
+### 6. 竞价详情-实时接口
 
 **描述**: 开盘集合竞价阶段，个股的所有竞价信息。当天竞价完成后，9:25更新完数据。请求一次，获取交易日当天全市场竞价详情数据，请参考【核心指标接口】-【增量更新】
 
@@ -1378,7 +1431,7 @@ http://api.xtick.top/doc/hot/biddetail?type=1&code=000001&tradeDate=2026-05-16&t
 ```
 
 
-### 6. 新闻资讯-实时接口
+### 7. 新闻资讯-实时接口
 
 **描述**: 获取财联社、新浪财经、格隆汇、华尔街见闻、凤凰网、同花顺、东方财富、雪球等主流金融平台资讯信息，跟随市场热点、核心。盘中实时更新。
 
@@ -1422,7 +1475,7 @@ minutes取值为0，按按照tradeDate参数，获取历史数据。 |
 ```
 
 
-### 7. 日内分时-实时接口
+### 8. 日内分时-实时接口
 
 **描述**: 获取股票盘中日内分时数据，保留了价格在每个时间点的变化细节，股价全天的波动轨迹。盘中实时更新。
 
@@ -1466,7 +1519,7 @@ http://api.xtick.top/doc/hot/timekline?type=1&code=000001&token=123456789
 ```
 
 
-### 8. 概念板块成分股数据
+### 9. 概念板块成分股数据
 
 **描述**: 获取概念板块、地域板块、行业板块数据，以及概念板块下对应的成分股数据。
 
@@ -1501,7 +1554,7 @@ http://api.xtick.top/doc/hot/bk?symbol=sw1&token=123456789
 ```
 
 
-### 9. 股票关联概念板块数据
+### 10. 股票关联概念板块数据
 
 **描述**: 获取个股关联的概念板块、地域板块、行业板块数据。
 
@@ -1536,7 +1589,7 @@ http://api.xtick.top/doc/hot/gainian?code=000001&token=123456789
 ```
 
 
-### 10. 增量更新
+### 11. 增量更新
 
 **描述**: 提供交易日当天全市场增量数据的更新，是收盘后的历史数据，是为了方便大家能快速的获取全市场数据，节省大家获取数据的时间，不需要按个股循环获取数据。
 这个接口单次获取数据量非常大，请不要频繁获取，该接口严格限流。请求间隔时间大致按照3N秒计算，请求次数越多，间隔时间需要越长。

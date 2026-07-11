@@ -12,9 +12,9 @@ import pandas as pd
 
 from xtick.scripts.Config import Config
 from xtick.scripts.api.XTickMarketApi import getStockInfo, getCalendar, getHolderNum, getCoreIndicator, getTopHolder, getTopFlowHolder, getKlineMinute, getKlineMarket
-from xtick.scripts.api.XTickWatchApi import getLonghubangHistory, getDayKlineRealtime, getMinuteKlineRealtime, getFiveLevelRealtime, getFiveLevelHistory, getAmountStat, getMarketFactor
+from xtick.scripts.api.XTickWatchApi import getDayKlineRealtime, getMinuteKlineRealtime, getDeepRealtime, getDeepHistory, getAmountStat, getFqKlineUpdate
 from xtick.scripts.api.XTickCoreApi import getCoreBidTime, getCoreTime, getCoreChuQuan, getCoreTingpai, getCoreST, getCoreHistoryPrice, getCoreFenbi, getCoreFenjia
-from xtick.scripts.api.XTickHotApi import getLianbanTianti, getMarketEmotion, getMoneyFlow, getBidHistory, getBidDetail, getNews, getTimeKline, getConceptStocks, getStockConcepts, getDayUpdate
+from xtick.scripts.api.XTickHotApi import getLianbanTianti, getMarketEmotion, getMoneyFlow, getMoneyFlowHistory, getBidHistory, getBidDetail, getNews, getTimeKline, getConceptStocks, getStockConcepts, getDayUpdate
 from xtick.scripts.api.XTickQuantApi import getQuantDataRealtime, getQuantDataHistory
 from xtick.scripts.api.XTickIndicatorApi import macd
 
@@ -122,43 +122,33 @@ class XTickStockApiClient(object):
         code = "000001"
         yesterday = (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d")
 
-        # 1. 龙虎榜-历史
-        print("\n[1] 龙虎榜-历史 - 获取昨日龙虎榜数据:")
-        result = getLonghubangHistory(tradeDate=yesterday, token=self.token)
-        data = json.loads(result)
-        if data:
-            df = pd.DataFrame(data)
-            print(f"返回数据条数: {len(df)}")
-            if len(df) > 0:
-                print(df.head())
-
-        # 2. 日K线-实时
-        print("\n[2] 日K线-实时 - 获取平安银行实时日K线:")
+        # 1. 日K线-实时
+        print("\n[1] 日K线-实时 - 获取平安银行实时日K线:")
         result = getDayKlineRealtime(type=type_val, code=code, token=self.token)
         df = pd.DataFrame(json.loads(result))
         print(f"返回数据条数: {len(df)}")
         if len(df) > 0:
             print(df)
 
-        # 3. 分钟K线-实时
-        print("\n[3] 分钟K线-实时 - 获取平安银行实时分钟K线:")
+        # 2. 分钟K线-实时
+        print("\n[2] 分钟K线-实时 - 获取平安银行实时分钟K线:")
         result = getMinuteKlineRealtime(type=type_val, code=code, token=self.token)
         df = pd.DataFrame(json.loads(result))
         print(f"返回数据条数: {len(df)}")
         if len(df) > 0:
             print(df.tail())
 
-        # 4. 买卖五档-实时
-        print("\n[4] 买卖五档-实时 - 获取平安银行实时五档:")
-        result = getFiveLevelRealtime(type=type_val, code=code, token=self.token)
+        # 3. 深度行情-实时
+        print("\n[3] 深度行情-实时 - 获取平安银行实时深度行情:")
+        result = getDeepRealtime(type=type_val, code=code, token=self.token)
         df = pd.DataFrame(json.loads(result))
         print(f"返回数据条数: {len(df)}")
         if len(df) > 0:
             print(df)
 
-        # 5. 买卖五档-历史
-        print("\n[5] 买卖五档-历史 - 获取平安银行昨日五档历史:")
-        result = getFiveLevelHistory(type=type_val, code=code, tradeDate=yesterday, token=self.token)
+        # 4. 深度行情-历史
+        print("\n[4] 深度行情-历史 - 获取平安银行昨日深度行情:")
+        result = getDeepHistory(type=type_val, code=code, tradeDate=yesterday, token=self.token)
         data = json.loads(result)
         if data:
             df = pd.DataFrame(data)
@@ -166,11 +156,21 @@ class XTickStockApiClient(object):
             if len(df) > 0:
                 print(df.head())
 
-        # 6. 成交统计
-        print("\n[6] 成交统计 - 获取昨日全市场成交统计:")
+        # 5. 成交统计
+        print("\n[5] 成交统计 - 获取昨日全市场成交统计:")
         result = getAmountStat(tradeDate=yesterday, token=self.token)
         data = json.loads(result)
         print(f"成交统计数据: {data}")
+
+        # 6. 日K线复权-更新
+        print("\n[6] 日K线复权-更新 - 获取昨日全市场不复权日线:")
+        result = getFqKlineUpdate(type=type_val, fq="1", tradeDate=yesterday, token=self.token)
+        data = json.loads(result)
+        if data:
+            df = pd.DataFrame(data)
+            print(f"返回数据条数: {len(df)}")
+            if len(df) > 0:
+                print(df.head())
 
 
     def demoForCoreApi(self):
@@ -293,9 +293,9 @@ class XTickStockApiClient(object):
             if len(df) > 0:
                 print(df)
 
-        # 3. 资金流向
-        print("\n[3] 资金流向 - 获取平安银行资金流向:")
-        result = getMoneyFlow(type=type_val, code=code, startDate=last_month, endDate=today, token=self.token)
+        # 3. 资金流向-实时
+        print("\n[3] 资金流向-实时 - 获取平安银行实时资金流向:")
+        result = getMoneyFlow(type=type_val, code=code, token=self.token)
         data = json.loads(result)
         if data:
             df = pd.DataFrame(data)
@@ -303,8 +303,18 @@ class XTickStockApiClient(object):
             if len(df) > 0:
                 print(df.head())
 
-        # 4. 竞价历史
-        print("\n[4] 竞价历史 - 获取平安银行竞价历史:")
+        # 4. 资金流向-历史
+        print("\n[4] 资金流向-历史 - 获取平安银行资金流向历史:")
+        result = getMoneyFlowHistory(type=type_val, code=code, startDate=last_month, endDate=today, token=self.token)
+        data = json.loads(result)
+        if data:
+            df = pd.DataFrame(data)
+            print(f"返回数据条数: {len(df)}")
+            if len(df) > 0:
+                print(df.head())
+
+        # 5. 竞价历史
+        print("\n[5] 竞价历史 - 获取平安银行竞价历史:")
         result = getBidHistory(type=type_val, code=code, seq=0, startDate=last_month, endDate=today, token=self.token)
         data = json.loads(result)
         if data:
@@ -313,8 +323,8 @@ class XTickStockApiClient(object):
             if len(df) > 0:
                 print(df.head())
 
-        # 5. 竞价详情
-        print("\n[5] 竞价详情 - 获取平安银行昨日竞价详情:")
+        # 6. 竞价详情
+        print("\n[6] 竞价详情 - 获取平安银行昨日竞价详情:")
         result = getBidDetail(type=type_val, code=code, tradeDate=yesterday, token=self.token)
         data = json.loads(result)
         if data:
@@ -323,8 +333,8 @@ class XTickStockApiClient(object):
             if len(df) > 0:
                 print(df.head())
 
-        # 6. 新闻资讯
-        print("\n[6] 新闻资讯 - 获取最近10分钟新闻:")
+        # 7. 新闻资讯
+        print("\n[7] 新闻资讯 - 获取最近10分钟新闻:")
         result = getNews(minutes=10, tradeDate=today, token=self.token)
         data = json.loads(result)
         if data:
@@ -333,8 +343,8 @@ class XTickStockApiClient(object):
             if len(df) > 0:
                 print(df.head())
 
-        # 7. 日内分时
-        print("\n[7] 日内分时 - 获取平安银行日内分时:")
+        # 8. 日内分时
+        print("\n[8] 日内分时 - 获取平安银行日内分时:")
         result = getTimeKline(type=type_val, code=code, token=self.token)
         data = json.loads(result)
         if data:
@@ -343,8 +353,8 @@ class XTickStockApiClient(object):
             if len(df) > 0:
                 print(df.head())
 
-        # 8. 概念板块
-        print("\n[8] 概念板块 - 获取农业板块股票:")
+        # 9. 概念板块
+        print("\n[9] 概念板块 - 获取农业板块股票:")
         result = getConceptStocks(symbol="agn", token=self.token)
         data = json.loads(result)
         if data:
@@ -353,8 +363,8 @@ class XTickStockApiClient(object):
             if len(df) > 0:
                 print(df.head())
 
-        # 9. 股票概念
-        print("\n[9] 股票概念 - 获取平安银行所属概念:")
+        # 10. 股票概念
+        print("\n[10] 股票概念 - 获取平安银行所属概念:")
         result = getStockConcepts(code=code, token=self.token)
         data = json.loads(result)
         if data:
@@ -363,8 +373,8 @@ class XTickStockApiClient(object):
             if len(df) > 0:
                 print(df)
 
-        # 10. 增量更新
-        print("\n[10] 增量更新 - 获取昨日竞价增量数据:")
+        # 11. 增量更新
+        print("\n[11] 增量更新 - 获取昨日竞价增量数据:")
         data = getDayUpdate(dataType="bid", symbol="bj", tradeDate=yesterday, token=self.token)
         if data:
             print(f"增量更新数据类型: {type(data)}")

@@ -80,7 +80,7 @@ def getCoreIndicator(code: str, startDate: str, endDate: str, token: str = "", m
     """
     if not token:
         token = Config.TOKEN
-    url = Config.SERVER_URL + "/doc/core"
+    url = Config.SERVER_URL + "/doc/gaap"
     params = {"code": code, "startDate": startDate, "endDate": endDate, "token": token}
     return XTickUtil.request(url, method, params)
 
