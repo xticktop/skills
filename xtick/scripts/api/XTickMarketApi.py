@@ -121,7 +121,7 @@ def getTopFlowHolder(code: str, startDate: str, endDate: str, token: str = "", m
     return XTickUtil.request(url, method, params)
 
 
-def getKlineMarket(type: int, code: str, fq: int, period: str, startDate: str, endDate: str, 
+def getKlineMarket(type: int, code: str, fq: str, period: str, startDate: str, endDate: str,
                    token: str = "", method: str = "get") -> str:
     """
     行情数据-通用接口
@@ -150,7 +150,7 @@ def getKlineMarket(type: int, code: str, fq: int, period: str, startDate: str, e
     return XTickUtil.request(url, method, params)
 
 
-def getKlineMinute(type: int, code: str, fq: int, token: str = "", method: str = "get") -> str:
+def getKlineMinute(type: int, code: str, fq: str, token: str = "", method: str = "get") -> str:
     """
     分钟数据-实时接口
     提供日内一分钟实时数据，这个分钟接口调取数据会更快。
@@ -168,4 +168,12 @@ def getKlineMinute(type: int, code: str, fq: int, token: str = "", method: str =
         token = Config.TOKEN
     url = Config.SERVER_URL + "/doc/kline/minute"
     params = {"type": type, "code": code, "fq": fq, "token": token}
+    return XTickUtil.request(url, method, params)
+
+def getCapital(code: str, startDate: str, endDate: str, token: str = "", method: str = "get") -> str:
+    """Company capital table endpoint."""
+    if not token:
+        token = Config.TOKEN
+    url = Config.SERVER_URL + "/doc/capital"
+    params = {"code": code, "startDate": startDate, "endDate": endDate, "token": token}
     return XTickUtil.request(url, method, params)

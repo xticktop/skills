@@ -372,6 +372,152 @@ http://api.xtick.top/doc/topflowholder?code=000001&startDate=2026-05-16&endDate=
 
 ---
 
+
+### 112. 股本表
+
+**Description:** 股本表，数据范围：公司上市-至今
+
+**Access levels:** Level 1, Level 2, Level 3, Level 4
+
+**Endpoint:** `http://api.xtick.top/doc/capital`
+
+**Example:**
+```
+http://api.xtick.top/doc/capital?code=000001&startDate=2026-11-16&endDate=2026-11-16&token=123456789
+```
+
+**Request parameters:**
+
+| Name | Type | Required | Range | Description |
+|---|---|---|---|---|
+| code | String | Yes | - | 股票代码，仅支持单个股票获取，不支持批量参数，不支持ALL参数。 |
+| startDate | String | Yes | - | 开始日期 |
+| endDate | String | Yes | - | 结束日期 |
+| token | String | Yes | - | 登录网站获取token |
+
+**Response fields:**
+
+| Name | Type | Description |
+|---|---|---|
+| code | String | 股票代码 |
+| reportDate | String | 报告截止日 |
+| publicDate | String | 公告日 |
+| totalCapital | Float | 总股本 |
+| flowCapital | Float | 已上市流通A股 |
+| restrictCapital | Float | 限售流通股份 |
+
+
+
+### 201. 龙虎榜-历史数据
+
+**Description:** 龙虎榜详情历史数据，盘后更新数据。
+
+**Access levels:** Level 2, Level 3, Level 4
+
+**Endpoint:** `http://api.xtick.top/doc/order/lhb`
+
+**Example:**
+```
+http://api.xtick.top/doc/order/lhb?tradeDate=2026-11-16&token=123456789
+```
+
+**Request parameters:**
+
+| Name | Type | Required | Range | Description |
+|---|---|---|---|---|
+| tradeDate | String | Yes | - | 交易日期 |
+| token | String | Yes | - | 登录网站获取token |
+
+**Response fields:**
+
+| Name | Type | Description |
+|---|---|---|
+| code | String | 股票代码 |
+| time | long | 交易时间 |
+| explanation | String | 上榜原因 |
+| buyTop5 | List | 买入金额最大的前5名，包含买一到买五席位的机构名称、买入额、卖出额。 |
+| sellTop5 | List | 卖入金额最大的前5名，包含卖一到卖五席位的机构名称、买入额、卖出额。 |
+
+
+
+### 36. K线行情
+
+**Description:** 盘中实时获取日内K线数据，支持批量获取。
+场景一：按K线时间戳获取日内分钟K线数据，比如一分钟、五分钟、60分钟等，也支持time设置为0，表示直接获取最新K线数据。
+场景二、按股票获取当天所有分钟K线数据，比如code取值为000001,000002，time取值为-1，获取两支股票当天所有K线数据，注意总返回记录数不能超过6000条。
+场景三、批量获取当天最新日线级别K线，比如日线、周线、月线、年线。
+
+
+**Access levels:** Level 3, Level 4
+
+**Endpoint:** `http://api.xtick.top/doc/core/batchkline`
+
+**Example:**
+```
+http://api.xtick.top/doc/core/batchkline?type=1&code=000001,000002&time=0&period=1m&token=123456789
+```
+
+**Request parameters:**
+
+| Name | Type | Required | Range | Description |
+|---|---|---|---|---|
+| type | int | Yes | 1-沪深京A股，2-沪深指数，3-港股，4-ETF基金，5-沪深可转债 | 标的类型 |
+| code | String | Yes | - | 股票代码。code取值为000001，则表示获取单个股票数据；code取值为000001,000002，则表示批量获取获取，股票数量最大为100个；code取值为all，则表示全推全市场数据。限制：需要结合time参数来获取数据，单次请求返回总记录数不超过6000条。比如如果time取值为-1，code不能设置为all，code批量参数设置的股票个数不能超过100个且返回数据总调数不能超过6000条。 |
+| time | Long | Yes | - | 交易时间。time为K线时间戳。time取值为0，表示最新一条K线数据;time取值为-1，表示当天全部K线数据，分钟级K线日内则有多条数据，日线级别K线仅一条数据；time取值为K线时间戳，则表示根据时间戳查询和获取对应的K线数据。 |
+| period | String | Yes | 1m-1分钟线，5m-5分钟线，15m-15分钟线，30m-30分钟线，1h-1小时线，1d-日线，1w-周线，1mon-月线，1q-季度线，1y-年线 | K线周期 |
+| token | String | Yes | - | 登录网站获取token |
+
+**Response fields:**
+
+| Name | Type | Description |
+|---|---|---|
+| type | int | 标的类型 |
+| code | String | 股票代码 |
+| time | long | 交易日期 |
+| open | float | 开盘价 |
+| close | float | 收盘价 |
+| high | float | 最高价 |
+| low | float | 最低价 |
+| volume | float | 成交量（手） |
+| amount | float | 成交额（元） |
+| preClose | float | 昨日收盘价 |
+
+
+
+### 46. 分笔快照-实时数据
+
+**Description:** 股票分时成交数据接口，盘中实时更新。
+
+**Access levels:** Level 4
+
+**Endpoint:** `http://api.xtick.top/doc/hot/timefenbi`
+
+**Example:**
+```
+http://api.xtick.top/doc/hot/timefenbi?type=1&code=000001,000002&token=123456789
+```
+
+**Request parameters:**
+
+| Name | Type | Required | Range | Description |
+|---|---|---|---|---|
+| type | int | Yes | 1-沪深京A股 | 标的类型 |
+| code | String | Yes | - | 股票代码。code取值为000001，则表示获取单个股票数据；code取值为000001,000002，则表示批量获取获取，股票数量最大为100个。注意：不支持all参数获取。 |
+| token | String | Yes | - | 登录网站获取token |
+
+**Response fields:**
+
+| Name | Type | Description |
+|---|---|---|
+| time | long | 交易时间 |
+| price | float | 成交价 |
+| zd | float | 涨跌额 |
+| cjl | long | 成交量 |
+| cje | long | 成交额 |
+| num | long | 成交笔数，盘中实时快照数据，该字段为0。 |
+| trend | int | 交易方向（-1：主动性卖，0：中性盘，1：主动性买） |
+
+
 ## 2. 盯盘数据接口
 
 盯盘数据接口

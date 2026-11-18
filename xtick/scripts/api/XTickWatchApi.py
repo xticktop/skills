@@ -125,3 +125,12 @@ def getFqKlineUpdate(type: int, fq: str, tradeDate: str, token: str = "", method
     url = Config.SERVER_URL + "/doc/order/fqkline"
     params = {"type": type, "fq": fq, "tradeDate": tradeDate, "token": token}
     return XTickUtil.request(url, method, params)
+
+
+def getLhbHistory(tradeDate: str, token: str = "", method: str = "get") -> str:
+    """Request /doc/order/lhb; see references/apidoc.md for parameters."""
+    if not token:
+        token = Config.TOKEN
+    url = Config.SERVER_URL + "/doc/order/lhb"
+    params = {"tradeDate": tradeDate, "token": token}
+    return XTickUtil.request(url, method, params)

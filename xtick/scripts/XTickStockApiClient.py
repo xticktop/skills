@@ -11,10 +11,10 @@ from datetime import datetime, timedelta
 import pandas as pd
 
 from xtick.scripts.Config import Config
-from xtick.scripts.api.XTickMarketApi import getStockInfo, getCalendar, getHolderNum, getCoreIndicator, getTopHolder, getTopFlowHolder, getKlineMinute, getKlineMarket
-from xtick.scripts.api.XTickWatchApi import getDayKlineRealtime, getMinuteKlineRealtime, getDeepRealtime, getDeepHistory, getAmountStat, getFqKlineUpdate
-from xtick.scripts.api.XTickCoreApi import getCoreBidTime, getCoreTime, getCoreChuQuan, getCoreTingpai, getCoreST, getCoreHistoryPrice, getCoreFenbi, getCoreFenjia
-from xtick.scripts.api.XTickHotApi import getLianbanTianti, getMarketEmotion, getMoneyFlow, getMoneyFlowHistory, getBidHistory, getBidDetail, getNews, getTimeKline, getConceptStocks, getStockConcepts, getDayUpdate
+from xtick.scripts.api.XTickMarketApi import getStockInfo, getCalendar, getHolderNum, getCoreIndicator, getTopHolder, getTopFlowHolder, getKlineMinute, getKlineMarket, getCapital
+from xtick.scripts.api.XTickWatchApi import getDayKlineRealtime, getMinuteKlineRealtime, getDeepRealtime, getDeepHistory, getAmountStat, getFqKlineUpdate, getLhbHistory
+from xtick.scripts.api.XTickCoreApi import getCoreBidTime, getCoreTime, getCoreChuQuan, getCoreTingpai, getCoreST, getCoreHistoryPrice, getCoreFenbi, getCoreFenjia, getBatchKline
+from xtick.scripts.api.XTickHotApi import getLianbanTianti, getMarketEmotion, getMoneyFlow, getMoneyFlowHistory, getBidHistory, getBidDetail, getNews, getTimeKline, getConceptStocks, getStockConcepts, getDayUpdate, getTimeFenbi
 from xtick.scripts.api.XTickQuantApi import getQuantDataRealtime, getQuantDataHistory
 from xtick.scripts.api.XTickIndicatorApi import macd
 
@@ -97,7 +97,7 @@ class XTickStockApiClient(object):
 
         # 7. 分钟数据-实时
         print("\n[7] 分钟数据-实时 - 获取平安银行实时分钟数据:")
-        result = getKlineMinute(type=type_val, code=code, fq=1, token=self.token)
+        result = getKlineMinute(type=type_val, code=code, fq="1", token=self.token)
         df = pd.DataFrame(json.loads(result))
         print(f"返回数据条数: {len(df)}")
         if len(df) > 0:
@@ -105,12 +105,15 @@ class XTickStockApiClient(object):
 
         # 8. 行情数据-通用（日线）
         print("\n[8] 行情数据-通用 - 获取平安银行最近30天日线:")
-        result = getKlineMarket(type=type_val, code=code, fq=1, period="1d", 
+        result = getKlineMarket(type=type_val, code=code, fq="1", period="1d",
                                startDate=last_month, endDate=today, token=self.token)
         df = pd.DataFrame(json.loads(result))
         print(f"返回数据条数: {len(df)}")
         if len(df) > 0:
             print(df.head())
+
+        print("\\n[9] Capital data:")
+        print(getCapital(code=code, startDate=last_month, endDate=today, token=self.token))
 
     def demoForWatchApi(self):
         """盯盘数据接口测试（XTickWatchApi）"""
@@ -173,6 +176,9 @@ class XTickStockApiClient(object):
                 print(df.head())
 
 
+        print("\\n[7] LHB history:")
+        print(getLhbHistory(tradeDate=yesterday, token=self.token))
+
     def demoForCoreApi(self):
         """核心数据接口测试（XTickCoreApi）"""
         print("\n" + "="*80)
@@ -233,7 +239,7 @@ class XTickStockApiClient(object):
 
         # 6. 涨跌停价格
         print("\n[6] 涨跌停价格 - 获取平安银行涨跌停记录:")
-        result = getCoreHistoryPrice(type=type_val, code=code, fq=1, startDate=last_month, endDate=today, token=self.token)
+        result = getCoreHistoryPrice(type=type_val, code=code, fq="1", startDate=last_month, endDate=today, token=self.token)
         data = json.loads(result)
         if data:
             df = pd.DataFrame(data)
@@ -260,6 +266,9 @@ class XTickStockApiClient(object):
             print(f"返回数据条数: {len(df)}")
             if len(df) > 0:
                 print(df.head())
+
+        print("\\n[9] Batch K-line data:")
+        print(getBatchKline(type=type_val, code=code, time=0, period="1d", token=self.token))
 
     def demoForHotApi(self):
         """短线热点接口测试（XTickHotApi）"""
@@ -383,6 +392,9 @@ class XTickStockApiClient(object):
                 print(f"返回数据条数: {len(df)}")
                 print(df.head())
 
+        print("\\n[12] Real-time time-and-sales data:")
+        print(getTimeFenbi(type=type_val, code=code, token=self.token))
+
     def demoForQuantApi(self):
         """量化因子接口测试（XTickQuantApi）"""
         print("\n" + "="*80)
@@ -425,10 +437,10 @@ class XTickStockApiClient(object):
 
         # MACD指标示例
         print("\n[MACD指标] - 计算平安银行MACD指标:")
-        result = macd(type=type_val, code=code, period="1d", fq="front", 
+        result = macd(type=type_val, code=code, period="1d", fq="1",
                      startDate=last_year, endDate=today,
-                     inReal=2, optInFastPeriod="12", optInSlowPeriod="26", 
-                     optInSignalPeriod="9", token=self.token)
+                     inReal=2, optInFastPeriod=12, optInSlowPeriod=26,
+                     optInSignalPeriod=9, token=self.token)
         data = json.loads(result)
         if data:
             df = pd.DataFrame(data)

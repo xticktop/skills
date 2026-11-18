@@ -9,7 +9,7 @@ from xtick.scripts.util import XTickUtil
 '''
 
 
-def getCoreBidTime(type: int, code: str, token: str = "", method: str = "get") -> str:
+def getCoreBidTime(type: int, code: str, option: str = "", token: str = "", method: str = "get") -> str:
     """
     竞价数据-实时接口
     获取沪深京股票交易日盘中实时竞价数据，竞价时间段：9:15-9:25。
@@ -24,6 +24,8 @@ def getCoreBidTime(type: int, code: str, token: str = "", method: str = "get") -
         token = Config.TOKEN
     url = Config.SERVER_URL + "/doc/core/bidtime"
     params = {"type": type, "code": code, "token": token}
+    if option:
+        params["option"] = option
     return XTickUtil.request(url, method, params)
 
 
@@ -106,7 +108,7 @@ def getCoreST(type: int, code: str, startDate: str, endDate: str, token: str = "
     return XTickUtil.request(url, method, params)
 
 
-def getCoreHistoryPrice(type: int, code: str, fq: int, startDate: str, endDate: str, token: str = "", method: str = "get") -> str:
+def getCoreHistoryPrice(type: int, code: str, fq: str, startDate: str, endDate: str, token: str = "", method: str = "get") -> str:
     """
     涨停停价格
     股票涨跌停历史数据，盘后更新。可以按单个股票获取个股涨跌停历史记录，也可以使用all参数。
@@ -162,4 +164,13 @@ def getCoreFenjia(type: int, code: str, tradeDate: str, token: str = "", method:
         token = Config.TOKEN
     url = Config.SERVER_URL + "/doc/core/fenjia"
     params = {"type": type, "tradeDate": tradeDate, "code": code, "token": token}
+    return XTickUtil.request(url, method, params)
+
+
+def getBatchKline(type: int, code: str, time: int, period: str, token: str = "", method: str = "get") -> str:
+    """Request /doc/core/batchkline; see references/apidoc.md for parameters."""
+    if not token:
+        token = Config.TOKEN
+    url = Config.SERVER_URL + "/doc/core/batchkline"
+    params = {"type": type, "code": code, "time": time, "period": period, "token": token}
     return XTickUtil.request(url, method, params)

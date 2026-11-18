@@ -84,7 +84,7 @@ def getMoneyFlowHistory(type: int, code: str, startDate: str, endDate: str, toke
     return XTickUtil.request(url, method, params)
 
 
-def getBidHistory(type: int, code: str, seq: int, startDate: str, endDate: str, token: str = "", method: str = "get") -> str:
+def getBidHistory(type: int, code: str, seq: str, startDate: str, endDate: str, token: str = "", method: str = "get") -> str:
     """
     竞价数据-历史接口
     竞价历史数据，该接口仅保留集合竞价期间的最后一条竞价数据和开盘数据。
@@ -225,4 +225,13 @@ def getDayUpdate(dataType: str, symbol: str, tradeDate: str, token: str = "", me
         token = Config.TOKEN
     url = Config.SERVER_URL + "/doc/hot/dayupdate"
     params = {"dataType": dataType, "symbol": symbol, "tradeDate": tradeDate, "token": token}
+    return XTickUtil.request(url, method, params)
+
+
+def getTimeFenbi(type: int, code: str, token: str = "", method: str = "get") -> str:
+    """Request /doc/hot/timefenbi; see references/apidoc.md for parameters."""
+    if not token:
+        token = Config.TOKEN
+    url = Config.SERVER_URL + "/doc/hot/timefenbi"
+    params = {"type": type, "code": code, "token": token}
     return XTickUtil.request(url, method, params)
